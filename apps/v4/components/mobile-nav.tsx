@@ -5,7 +5,6 @@ import Link, { type LinkProps } from "next/link"
 import { usePathname, useRouter } from "next/navigation"
 
 import { PAGES_NEW } from "@/lib/docs"
-import { showMcpDocs } from "@/lib/flags"
 import { getCurrentBase, getPagesFromFolder } from "@/lib/page-tree"
 import { type source } from "@/lib/source"
 import { cn } from "@/lib/utils"
@@ -21,42 +20,6 @@ const TOP_LEVEL_SECTIONS = [
   {
     name: "Components",
     href: "/docs/components",
-  },
-  {
-    name: "Installation",
-    href: "/docs/installation",
-  },
-  {
-    name: "Theming",
-    href: "/docs/theming",
-  },
-  {
-    name: "CLI",
-    href: "/docs/cli",
-  },
-  {
-    name: "RTL",
-    href: "/docs/rtl",
-  },
-  {
-    name: "Skills",
-    href: "/docs/skills",
-  },
-  {
-    name: "MCP Server",
-    href: "/docs/mcp",
-  },
-  {
-    name: "Registry",
-    href: "/docs/registry",
-  },
-  {
-    name: "Forms",
-    href: "/docs/forms",
-  },
-  {
-    name: "Changelog",
-    href: "/docs/changelog",
   },
 ]
 
@@ -134,9 +97,6 @@ export function MobileNav({
             </div>
             <div className="flex flex-col gap-3">
               {TOP_LEVEL_SECTIONS.map(({ name, href }) => {
-                if (!showMcpDocs && href.includes("/mcp")) {
-                  return null
-                }
                 return (
                   <MobileLink key={name} href={href} onOpenChange={setOpen}>
                     {name}
@@ -162,9 +122,6 @@ export function MobileNav({
                     </div>
                     <div className="flex flex-col gap-3">
                       {pages.map((item) => {
-                        if (!showMcpDocs && item.url.includes("/mcp")) {
-                          return null
-                        }
                         return (
                           <MobileLink
                             key={`${item.url}-${index}`}

@@ -1,16 +1,23 @@
-# shadcn/ui
+# my-ui
 
-A set of beautifully designed components that you can customize, extend, and build on. Start here then make it your own. Open Source. Open Code. **Use this to build your own component library**.
+A documentation and UI registry built on top of shadcn/ui. A set of beautifully designed components that you can customize, extend, and build on. Open Source. Open Code.
 
-![hero](apps/v4/public/opengraph-image.png)
+## Getting Started
+
+```bash
+pnpm install
+pnpm v4:dev
+```
+
+Visit http://localhost:4000 to view the site.
 
 ## Documentation
 
-Visit https://ui.shadcn.com/docs to view the documentation.
+Documentation is located in `apps/v4/content/docs/`.
 
-## Contributing
+## Registry
 
-Please read the [contributing guide](/CONTRIBUTING.md).
+Components are located in `apps/v4/registry/`.
 
 ## License
 
